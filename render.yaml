@@ -1,0 +1,19 @@
+# Blueprint do Render para o gerador visual Flask+Bootstrap.
+# Disco persistente exige plano pago; sem disco, projetos salvos são efêmeros.
+services:
+  - type: web
+    name: gerador-flask-bootstrap
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT gerador:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: GENERATOR_DB
+        value: /var/data/generator.db
+      - key: GENERATOR_TOKEN
+        sync: false
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,15 @@
+services:
+  gerador:
+    build: .
+    ports:
+      - "${PORT:-5050}:5050"
+    environment:
+      PORT: "5050"
+      GENERATOR_DB: /data/generator.db
+      GENERATOR_TOKEN: ${GENERATOR_TOKEN:?defina GENERATOR_TOKEN no ambiente ou .env}
+    volumes:
+      - gerador-data:/data
+    restart: unless-stopped
+
+volumes:
+  gerador-data:
