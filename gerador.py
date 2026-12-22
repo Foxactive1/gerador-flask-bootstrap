@@ -1,6 +1,10 @@
-# gerador.py — Gerador visual de apps Flask + Bootstrap (v9)
+# gerador.py — Gerador visual de apps Flask + Bootstrap (v10)
 #
-# Novidades da v9:
+# Novidades da v10:
+#   - Interface modular vanilla: static/builder.css + static/js/*.js,
+#     Bootstrap 5.3.2 local/offline, duplicar selecionado (Ctrl+D),
+#     painel sticky, paleta de comandos Ctrl+K e autosave opcional.
+# Base da v9:
 #   - Deploy assistido do app gerado: Dockerfile, render.yaml, Procfile,
 #     docker-compose, DATA_DIR persistente, /health e produção fail-closed.
 # Base da v8:
@@ -45,7 +49,7 @@ from jinja2.sandbox import SandboxedEnvironment
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.environ.get("GENERATOR_DB") or os.path.join(BASE, "generator.db")
 GENERATOR_TOKEN = os.environ.get("GENERATOR_TOKEN", "")
-VERSION = "9.0.0"
+VERSION = "10.0.0"
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # projetos são só JSON
@@ -341,7 +345,7 @@ def validate_project(project):
     if entities and not project.get("sqlite", True):
         warnings.append("SQLite foi ativado porque entidades relacionais precisam de banco.")
     canonical = {
-        "schemaVersion": 9,
+        "schemaVersion": 10,
         "name": name,
         "theme": pick(project.get("theme"), BS_COLORS, "primary"),
         "sqlite": use_sqlite,

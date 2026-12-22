@@ -86,3 +86,8 @@ Campo M2M com tabela de junção automática (checkboxes, FK cascade, par único
 ## V9 — Deploy assistido
 
 ZIP gerado com Dockerfile/.dockerignore/render.yaml/Procfile/docker-compose, DATA_DIR para banco/uploads persistentes, /health, produção fail-closed sem SECRET_KEY, ProxyFix opt-in e Gunicorn 1 worker + 4 threads para SQLite. README gerado com Render/Docker/backup. Imagem Docker não foi construída neste ambiente (sem Docker); Gunicorn real foi exercitado localmente.
+
+
+## V10 — Interface modular vanilla + UX
+
+builder.html virou casca; CSS/JS extraídos para static/ (módulos clássicos core/render/events/project), Bootstrap 5.3.2 local/offline em static/vendor, duplicar selecionado (botão + Ctrl+D), painel sticky em telas largas, paleta de comandos Ctrl+K e autosave opcional com toggle persistido (só projeto já salvo, debounce, sem criar projeto). Sem React/build/Node, preservando Windows/Termux. Correção do uid() ausente no assistente M2M.

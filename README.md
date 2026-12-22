@@ -1,4 +1,4 @@
-# Gerador visual Flask + Bootstrap — v9
+# Gerador visual Flask + Bootstrap — v10
 
 Construtor visual de formulários e sistemas Flask + Bootstrap 5, com entidades relacionais e CRUD completo, projetos salvos em SQLite, preview ao vivo, visualização do código gerado e exportação em ZIP.
 
@@ -43,6 +43,27 @@ py gerador.py
 ```
 
 A interface pede o token quando recebe `401` e o guarda somente na sessão do navegador.
+
+## Interface modular + UX (v10)
+
+Evolução vanilla, sem React e sem build/Node:
+
+- `builder.html` virou casca; CSS em `static/builder.css` e JS em módulos
+  clássicos servidos pelo Flask (`static/js/core.js`, `render.js`,
+  `events.js`, `project.js`, nessa ordem).
+- **Bootstrap 5.3.2 local** em `static/vendor/` — o construtor funciona
+  offline (Windows/Termux/Docker), sem CDN.
+- **Duplicar selecionado**: botão “⧉ Item” na barra superior e `Ctrl+D`
+  (além do botão por item que já existia).
+- **Painel fixo**: propriedades/preview/código com `position: sticky` em
+  telas largas (≥992px).
+- **Paleta de comandos `Ctrl+K`**: busca componentes/campos e ações
+  (novo, salvar, ZIP, preview, código, duplicar, tema, modos), com
+  navegação por setas/Enter/Esc.
+- **Autosave opcional**: toggle persistido no navegador; só salva projeto
+  já salvo no servidor, com debounce de 2,5s — nunca cria projeto sozinho
+  e não limpa o histórico de desfazer.
+- Correção: `uid()` usado pelo assistente muitos-para-muitos não existia.
 
 ## Deploy assistido Render/Docker (v9)
 
