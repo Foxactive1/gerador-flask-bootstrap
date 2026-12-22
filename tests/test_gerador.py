@@ -92,7 +92,7 @@ def valid_payload(token):
 
 
 def test_health_validate_and_canonical_warnings(client):
-    assert client.get("/api/health").json == {"ok": True, "version": "9.0.0"}
+    assert client.get("/api/health").json == {"ok": True, "version": "10.0.0"}
     response = client.post("/api/validate", json={
         "name": "Teste",
         "components": [
@@ -116,7 +116,7 @@ def test_project_crud_duplicate_and_real_404(client):
     created = client.post("/api/projects", json=project())
     assert created.status_code == 200
     pid = created.json["id"]
-    assert created.json["project"]["schemaVersion"] == 9
+    assert created.json["project"]["schemaVersion"] == 10
 
     listing = client.get("/api/projects").json
     assert listing[0]["component_count"] == len(project()["components"])
@@ -839,3 +839,27 @@ def test_generated_data_dir_and_production_secret(tmp_path):
         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=30)
     assert refused.returncode != 0
     assert "SECRET_KEY é obrigatória em produção" in refused.stderr
+
+
+def test_builder_shell_and_static_assets(client):
+    page = client.get("/")
+    assert page.status_code == 200
+    html = page.get_data(as_text=True)
+    for ref in ("/static/vendor/bootstrap.min.css", "/static/builder.css",
+                "/static/vendor/bootstrap.bundle.min.js", "/static/js/core.js",
+                "/static/js/render.js", "/static/js/events.js",
+                "/static/js/project.js"):
+        assert ref in html
+    assert "cdn.jsdelivr.net" not in html
+    assert 'id="commandPalette"' in html and 'id="autosave"' in html
+    assert 'id="duplicateSelected"' in html
+    for path in ("static/builder.css", "static/vendor/bootstrap.min.css",
+                 "static/vendor/bootstrap.bundle.min.js", "static/js/core.js",
+                 "static/js/render.js", "static/js/events.js",
+                 "static/js/project.js"):
+        response = client.get("/" + path)
+        assert response.status_code == 200, path
+        assert len(response.data) > 100, path
+    project_js = client.get("/static/js/project.js").get_data(as_text=True)
+    assert "scheduleAutosave" in project_js and "openCommandPalette" in project_js
+    assert "if (!autosaveEnabled() || !P.id) return" in project_js
